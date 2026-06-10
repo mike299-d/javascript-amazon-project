@@ -38,6 +38,15 @@ export function addToCart(productId,quantity){
      saveStorage();
 }
 
+ export function calculateCartQuantity(){
+      
+  let cartQuantity=0;
+   cart.forEach((cartItem)=>{
+   cartQuantity+= cartItem.quantity;
+});
+return cartQuantity;
+}
+
 
  export function removeFromCart(productId){
     const newCart= [];// create a new array
