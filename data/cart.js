@@ -1,4 +1,4 @@
- export const cart=[
+ export let cart=[
     {
         productId:'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
         quantity:2
@@ -25,4 +25,16 @@ export function addToCart(productId,quantity){
       quantity:quantity
      });
      }
+}
+
+ export function removeFromCart(productId){
+    const newCart= [];// create a new array
+    cart.forEach((cartItem)=>{ // check if the product in the new array is not equal to the productId
+        if (cartItem.productId !== productId){
+            newCart.push(cartItem); // if the cartitem isn't equal to the productId add it to the newCart array
+        }
+         
+    });
+    cart = newCart
+
 }
